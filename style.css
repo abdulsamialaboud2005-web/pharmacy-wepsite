@@ -1,0 +1,387 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg,
+        #00c6a7 0%,
+        #00e5ff 35%,
+        #4dd0e1 60%,
+        #26a69a 100%);
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+body::before {
+    content: '';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 900px;
+    height: 900px;
+    background-image: url('images/pharmacy-symbol.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.35;
+    z-index: 0;
+    pointer-events: none;
+    filter: brightness(1.4) contrast(1.2);
+}
+
+.container {
+    background: transparent;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: none;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    color: #ffffff;
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.subtitle {
+    color: #ffffff;
+    font-size: 1.3em;
+    font-weight: 600;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.date-info {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.4);
+}
+
+.date-info p {
+    font-size: 1.2em;
+    opacity: 0.95;
+    margin: 0;
+}
+
+.date-info h2 {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+.date-info p {
+    font-size: 1.2em;
+    opacity: 0.95;
+}
+
+.pharmacy-card {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.35);
+}
+
+.pharmacy-card:hover {
+    transform: translateY(-5px);
+}
+
+.pharmacy-name {
+    color: #ffffff;
+    font-size: 2em;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.pharmacy-name::before {
+    content: '💊';
+    font-size: 1.3em;
+}
+
+.pharmacy-details {
+    background: transparent;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #ffffff;
+    font-size: 1.15em;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.detail-row:last-child {
+    margin-bottom: 0;
+}
+
+.detail-row strong {
+    color: #ffffff;
+    margin-left: 8px;
+    min-width: 90px;
+    font-weight: 700;
+}
+
+.icon {
+    margin-left: 10px;
+    font-size: 1.4em;
+}
+
+.schedule-section {
+    display: none;
+}
+
+.schedule-section h3 {
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.schedule-table {
+    background: transparent;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+.schedule-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1.5fr;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background-color 0.2s;
+    color: #ffffff;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.schedule-row:hover {
+    background: linear-gradient(135deg, rgba(34, 139, 34, 0.2) 0%, rgba(220, 53, 69, 0.2) 100%);
+}
+
+.schedule-row.header {
+    background: linear-gradient(135deg, rgba(34, 139, 34, 0.3) 0%, rgba(220, 53, 69, 0.3) 100%);
+    backdrop-filter: blur(10px);
+    color: white;
+    font-weight: bold;
+    font-size: 1.1em;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.schedule-row.current {
+    background: linear-gradient(135deg, rgba(34, 139, 34, 0.35) 0%, rgba(220, 53, 69, 0.35) 100%);
+    border-right: 4px solid #ffffff;
+    font-weight: bold;
+}
+
+.schedule-row:last-child {
+    border-bottom: none;
+}
+
+.schedule-date {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.schedule-name {
+    color: #ffffff;
+}
+
+.schedule-location {
+    color: #f0f0f0;
+    font-size: 0.95em;
+}
+
+.note {
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.2) 0%, rgba(255, 152, 0, 0.2) 100%);
+    backdrop-filter: blur(10px);
+    border-right: 4px solid #ffc107;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    color: #ffffff;
+    font-size: 1.05em;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(255, 193, 7, 0.3);
+}
+
+footer {
+    text-align: center;
+    color: #ffffff;
+    padding-top: 20px;
+    border-top: 2px solid rgba(255, 255, 255, 0.3);
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+
+    .pharmacy-name {
+        font-size: 1.6em;
+    }
+
+    .date-info {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .nav-btn {
+        min-width: 100px;
+        padding: 12px 20px;
+        font-size: 1.1em;
+    }
+
+    .date-content {
+        order: -1;
+    }
+
+    .nav-prev {
+        order: 1;
+        margin-left: 0;
+    }
+
+    .nav-next {
+        order: 2;
+        margin-right: 0;
+    }
+
+    .today-reset-btn {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    padding: 14px 25px;
+    font-size: 1.1rem;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+}
+
+.today-reset-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+    .schedule-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px 15px;
+    }
+
+    .schedule-row.header {
+        display: none;
+    }
+
+    .schedule-date::before {
+        content: '📅 ';
+    }
+
+    .schedule-name::before {
+        content: '💊 ';
+    }
+
+    .schedule-location::before {
+        content: '📍 ';
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.7em;
+    }
+
+    .date-info h2 {
+        font-size: 1.4em;
+    }
+
+    .pharmacy-name {
+        font-size: 1.4em;
+    }
+
+    .nav-btn {
+        min-width: 80px;
+        padding: 10px 15px;
+        font-size: 1em;
+    }
+
+    .today-reset-btn {
+        font-size: 1em;
+    }
+}
+/* أزرار أمس وغداً */
+.nav-btn {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    padding: 12px 22px;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-2px);
+}
+
+/* زر العودة لليوم الحالي */
+.today-reset-btn {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    padding: 14px 25px;
+    font-size: 1.1rem;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.today-reset-btn:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-2px);
+}
+.site-logo {
+    max-width: 300px;
+    width: 100%;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
